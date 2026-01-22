@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exemple mapa</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+       
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background-color: #65944f; 
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        #map {
+            flex-grow: 1; 
+            width: 100%;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>KYKLOS (exemple mapa)</h1>
+    </header>
+
+    <div id="map"></div>
+
+    <script>
+       
+         map = L.map('map').setView([41.3879, 2.16992], 15);
+
+     
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+      
+        var papereres = [
+            { lat: 41.3885, lng: 2.1710, tipus: 'Paper', color: 'blue' },
+            { lat: 41.3865, lng: 2.1680, tipus: 'Vidre', color: 'green' },
+            { lat: 41.3890, lng: 2.1650, tipus: 'Envasos', color: 'yellow' },
+            { lat: 41.3870, lng: 2.1720, tipus: 'Paper', color: 'blue' },
+            { lat: 41.3892, lng: 2.1231, tipus: "Paper", color: "red" }
+        ];
+
+        papereres.forEach(function(punt) {
+          
+            L.circleMarker([punt.lat, punt.lng], {
+                color: punt.color,
+                fillColor: punt.color,
+                fillOpacity: 0.5,
+                radius: 10
+            })
+            .bindPopup("<b>" + punt.tipus + "</b><br>Contenidor de reciclatge.")
+            .addTo(map);
+        });
+
+
+    </script>
+</body>
+</html> 
